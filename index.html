@@ -29,7 +29,7 @@
     --butter-strong:#F2C14E;
     --cream:#EDF8FE;
     --paper:#FBF7F1;
-    --paper-2:#F4EFE6;
+    --paper-2:#F8F3EB; /* dunkleres Beige für Abschnitte, vorher #F4EFE6 */
     --paper-3:#FFFDF7;
     --radius:22px;
   }
@@ -83,7 +83,7 @@
 
   /* ---------- HERO ---------- */
   .hero{padding:96px 0 60px; position:relative; overflow:hidden;}
-  .hero-grid{display:grid; grid-template-columns:1.1fr .9fr; gap:40px; align-items:center;}
+  .hero-grid{display:grid; grid-template-columns:minmax(0,760px); gap:40px; align-items:center;}
   .eyebrow{
     font-size:13px; text-transform:uppercase; letter-spacing:.14em; color:var(--pink);
     font-weight:600; margin-bottom:18px; display:block;
@@ -101,9 +101,9 @@
   .hero p.lead strong{color:var(--ink); font-weight:600;}
   .hero-ctas{display:flex; gap:14px; flex-wrap:wrap;}
   .btn-primary{
-    background:var(--button-blue); color:#fff; padding:14px 26px; border-radius:100px;
+    background:var(--pink); color:#fff; padding:14px 26px; border-radius:100px;
     font-weight:600; font-size:15px; display:inline-block; transition:transform .2s, box-shadow .2s;
-    box-shadow:0 8px 20px -6px rgba(90,106,166,.55);
+    box-shadow:0 8px 20px -6px rgba(224,87,122,.55);
   }
   .btn-primary:hover{transform:translateY(-2px);}
   .btn-ghost{
@@ -139,6 +139,37 @@
   }
   @media (prefers-reduced-motion: reduce){ .circle{animation:none;} }
 
+
+  /* ---------- Wandelndes Wort im Hero ---------- */
+  .morph{display:inline-block; color:var(--pink); transition:opacity .45s ease, transform .45s ease, filter .45s ease;}
+  .morph.out{opacity:0; transform:translateY(8px); filter:blur(4px);}
+  .sr-only{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap;}
+
+  /* ---------- Slideshows (Veranstaltungen + Feedback) ---------- */
+  .slider{position:relative; overflow:hidden; border-radius:var(--radius);}
+  .slides{display:flex; transition:transform .7s ease;}
+  .slide{flex:0 0 100%; min-width:0;}
+  .slider-dots{display:flex; gap:8px; justify-content:center; margin-top:18px;}
+  .slider-dots button{width:10px; height:10px; border-radius:50%; border:0; background:rgba(46,42,61,.2); cursor:pointer; padding:0;}
+  .slider-dots button.active{background:var(--pink);}
+  .events{background:var(--paper-2);}
+  .events-grid{display:grid; grid-template-columns:1fr 1fr; gap:56px; align-items:center;}
+  .events .slide img{width:100%; aspect-ratio:4/5; object-fit:cover; display:block;}
+  .events-copy p{font-size:16.5px; color:var(--ink-soft); margin-bottom:16px;}
+  .testimonials{background:var(--paper-3);}
+  .testimonials .slider{max-width:760px; margin:0 auto;}
+  .quote blockquote::before{content:'„';}
+  .quote blockquote::after{content:'“';}
+  .quote{padding:8px 24px; text-align:center;}
+  .quote blockquote{font-family:'Fraunces',serif; font-style:italic; font-size:18px; line-height:1.6; color:var(--ink);}
+  .quote cite{display:block; margin-top:20px; font-style:normal; font-family:'IBM Plex Mono',monospace; font-size:13px; letter-spacing:.08em; color:var(--dark-blue);}
+  @media (max-width:860px){ .events-grid{grid-template-columns:1fr;} .quote{padding:8px 4px;} .quote blockquote{font-size:16px;} }
+  @media (prefers-reduced-motion: reduce){ .slides,.morph{transition:none;} }
+
+  /* Abwechselnd dunkles / helles Beige */
+  .hero{background:var(--paper-2);}
+  #support{background:var(--paper-2);}
+
   /* ---------- SECTION generic ---------- */
   section{padding:88px 0;}
   .section-head{max-width:600px; margin-bottom:52px;}
@@ -164,7 +195,7 @@
   }
 
   /* ---------- JOURNEY ---------- */
-  .journey{background:var(--paper);}
+  .journey{background:var(--paper-3);}
   .journey-track{
     position:relative; min-height:300px; display:flex; align-items:center;
   }
@@ -222,7 +253,7 @@
   .support-tag{font-family:'IBM Plex Mono',monospace; font-size:11px; text-transform:uppercase; letter-spacing:.1em; color:var(--ink-soft); opacity:.75; display:block; margin-bottom:6px;}
 
   /* ---------- SIGNATURE ---------- */
-  .signature{background:var(--paper-2);}
+  .signature{background:var(--paper-3);}
   .signature-grid{display:grid; grid-template-columns:1.1fr .9fr; gap:56px; align-items:center;}
   .signature-photo{aspect-ratio:3/4; border-radius:var(--radius); overflow:hidden;}
   .signature-photo img{width:100%; height:100%; object-fit:cover; display:block;}
@@ -236,11 +267,10 @@
   .footer-bottom{border-top:1px solid rgba(237,248,254,.15); padding-top:20px; font-size:12px; opacity:.55; display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;}
 
   /* ---------- CTA BAND ---------- */
-  .cta-band{background:var(--paper-3); padding:56px 0;}
+  .cta-band{background:var(--paper-3); padding:88px 0;}
   .cta-eyebrow{display:block; text-align:center; margin-bottom:14px;}
   .cta-panel{
-    background:#fff; border-radius:var(--radius);
-    padding:32px 40px; max-width:640px; margin:0 auto;
+    padding:0 24px; max-width:640px; margin:0 auto;
     display:flex; flex-direction:column; align-items:center; text-align:center; gap:20px;
   }
   .cta-panel h2{
@@ -254,12 +284,12 @@
   /* ---------- FLOATING CONTACT BUTTON ---------- */
   .floating-contact{
     position:fixed; right:24px; bottom:24px; z-index:60;
-    background:var(--button-blue); color:#fff; padding:14px 22px; border-radius:100px;
+    background:var(--pink); color:#fff; padding:14px 22px; border-radius:100px;
     font-weight:600; font-size:14px; display:flex; align-items:center; gap:8px;
-    box-shadow:0 10px 26px -8px rgba(90,106,166,.6);
+    box-shadow:0 10px 26px -8px rgba(224,87,122,.6);
     transition:transform .2s, box-shadow .2s;
   }
-  .floating-contact:hover{transform:translateY(-3px); box-shadow:0 14px 30px -8px rgba(90,106,166,.7);}
+  .floating-contact:hover{transform:translateY(-3px); box-shadow:0 14px 30px -8px rgba(224,87,122,.7);}
   .floating-contact svg{flex-shrink:0;}
 
   /* ---------- RESPONSIVE ---------- */
@@ -313,9 +343,11 @@
   <div class="wrap">
     <div class="logo"><img src="YogaLogo.jpg" alt="Dari Logo" class="logo-mark">DARIMOVES<span class="dot">.</span>COACHING</div>
     <div class="navlinks" id="main-menu">
+      <a href="#feedback">Stimmen</a>
       <a href="#about">Über mich</a>
       <a href="#journey">Prozess</a>
       <a href="#support">Support</a>
+      <a href="#events">Veranstaltungen</a>
       <a href="#contact">Kontakt</a>
     </div>
     <a class="nav-cta" href="#journey">Prozess entdecken</a>
@@ -334,7 +366,7 @@
   <div class="wrap hero-grid">
     <div>
       <span class="eyebrow">Wir können so vieles sein.</span>
-      <h1>Systemisches Coaching <em>für deine mutigste Version.</em></h1>
+      <h1>Systemisches Coaching <em>für deine <span class="morph" aria-hidden="true">mutigste</span><span class="sr-only">mutigste</span> Version.</em></h1>
       <p class="subline">Wie auch immer diese aussehen mag.</p>
       <p class="lead">Wir tragen so viele Versionen von uns selbst in uns und dürfen sie immer wieder neu entdecken. Trotzdem bleiben wir manchmal in <strong>alten Mustern</strong> stecken, ohne genau zu wissen, warum. <strong>Neue Perspektiven</strong> erweitern deinen Erfahrungshorizont. Wer den Blick öffnet, kann <strong>sich selbst neu erleben</strong>.</p>
       <p class="lead">Ich begleite dich dabei, neue Blickwinkel zu gewinnen und mutige Entscheidungen zu treffen.</p>
@@ -343,19 +375,30 @@
         <a class="btn-ghost" href="#about">Mich kennenlernen</a>
       </div>
     </div>
-    <div class="circles" aria-hidden="true">
-      <div class="circle b10"><span>Bedacht</span></div>
-      <div class="circle b9"><span>Gelassen</span></div>
-      <div class="circle b8"><span>Passioniert</span></div>
-      <div class="circle b6"><span>Tiefgründig</span></div>
-      <div class="circle b5"><span>Liebevoll</span></div>
-      <div class="circle b4"><span>Verletzlich</span></div>
-      <div class="circle b3"><span>Lebendig</span></div>
-      <div class="circle b2"><span>Mutig</span></div>
-      <div class="circle b1"><span>Stark</span></div>
-    </div>
   </div>
 </header>
+
+<section class="testimonials" id="feedback">
+  <div class="wrap">
+    <div class="section-head" style="margin-left:auto; margin-right:auto; text-align:center;">
+      <span class="eyebrow">Stimmen</span>
+      <h2>Was Coachees erzählen</h2>
+    </div>
+    <div class="slider" data-interval="9000">
+      <div class="slides">
+        <div class="slide quote">
+          <blockquote>Das Coaching war für mich eine sehr wertvolle Erfahrung. Ich habe mich von Anfang an gut aufgehoben und verstanden gefühlt. Durch die richtigen Fragen und Impulse konnte ich neue Perspektiven gewinnen und einige Dinge für mich klarer sehen. Die Sessions waren intensiv in jeder erdenklichen Art. Besonders schön fand ich die wertschätzende und gleichzeitig ehrliche Art von Daria. Sie ist super empowering! Das Coaching hat mich auf meinem weiteren Weg bestärkt. Für mich absolut lifechanging ✨</blockquote>
+          <cite>S.</cite>
+        </div>
+        <div class="slide quote">
+          <blockquote>Das Coaching mit Daria war für mich ein echter Wendepunkt. Mit ihrer einfühlsamen und inspirierenden Art hat sie in kurzer Zeit einen nachhaltigen Veränderungsprozess bei mir angestoßen. Ich verstehe heute viel besser, warum ich in bestimmten Situationen so handle, wie ich es tue, und konnte dadurch gezielt an mir arbeiten. Das Coaching hat mir geholfen, selbstbewusster aufzutreten, mich persönlich weiterzuentwickeln und wieder Freude und Sicherheit in meinem Job zu finden. Dafür bin ich sehr dankbar.</blockquote>
+          <cite>L.</cite>
+        </div>
+        <!-- Neues Feedback: einfach einen weiteren <div class="slide quote">…</div> Block hier einfügen -->
+      </div>
+    </div>
+  </div>
+</section>
 
 <section class="about" id="about">
   <div class="wrap about-grid">
@@ -363,9 +406,9 @@
     <div class="about-copy">
       <span class="eyebrow">Über mich</span>
       <h2 class="display" style="font-size:30px; font-weight:500; margin-bottom:18px;">Mutig und vielseitig</h2>
-      <p>Vielseitig war ich schon immer, mutig wurde ich durch Coaching. Mein Weg führte mich über verschiedene Stationen in der Personal- und Teamentwicklung und der agilen Beratung, doch meine Liebe zu Tanz und Bewegung gab ich nie auf. Neben meiner Tätigkeit als Coachin bin ich Yoga- und Tanzlehrerin. Als ich meiner inneren Stimme ernsthafter zuhörte, führte mich mein Weg in die Selbstständigkeit und hin zu dem, was mich wirklich erfüllt.</p>
-      <p>Genau diese Erfahrung treibt mich an: Menschen dabei zu begleiten, den Glauben an sich selbst, die eigene Kraft und das eigene Feuer wiederzuentdecken.</p>
-      <p>Ich bin überzeugt davon, dass wir werden können, wer wir wollen. Dafür brauchen wir Ehrlichkeit, Begleitung und eine klare Zielvorstellung. Wir müssen uns selbst genug wertschätzen, um unseren Träumen und Wünschen zu folgen, so kitschig das auch klingt.</p>
+      <p>Vielseitig war ich schon immer, mutig wurde ich durch Coaching. Viele Jahre habe ich in der Personalentwicklung und agilen Beratung Organisationen im Wandel begleitet. Daneben bin ich Yoga- und Tanzlehrerin geworden. Als ich meiner inneren Stimme folgte, wagte ich den Schritt in die Selbstständigkeit. Ich wollte keine reinen Angst- oder Sicherheitsentscheidungen mehr treffen, sondern endlich mein Leben nach meinen eigenen Vorstellungen gestalten.</p>
+      <p>Ob Unternehmen oder Menschen: Wir entwickeln uns ständig weiter. Veränderung gelingt, wenn wir verstehen, <em>wozu</em> wir so handeln, wie wir handeln. Erst dann können wir bewusst etwas Neues wählen.</p>
+      <p>Ich bin überzeugt davon, dass wir werden können, wer wir wollen, wenn wir uns selbst und unsere Träume ernst genug nehmen. Ich lasse dich dabei nicht allein und begleite dich als ehrlicher Spiegel und mit den richtigen Fragen durch den Prozess.</p>
       <div class="values">
         <span class="value-pill">Ehrlichkeit</span>
         <span class="value-pill">Authentizität</span>
@@ -407,7 +450,7 @@
         <div class="journey-step below" data-step="3">
           <div class="journey-dot">3</div>
           <div class="journey-text">
-            <h3>Dein Identitätsmuster</h3>
+            <h3>Der rote Faden</h3>
             <p>Was ist der rote Faden, der sich bisher durch dein Leben gezogen hat?</p>
           </div>
         </div>
@@ -429,17 +472,6 @@
         </div>
 
       </div>
-    </div>
-  </div>
-</section>
-
-<section class="cta-band" id="contact">
-  <div class="wrap">
-    <span class="eyebrow cta-eyebrow">Kontakt</span>
-    <div class="cta-panel">
-      <h2 class="display">Was auch immer dich gerade aufhält: Lass uns gemeinsam draufschauen.</h2>
-      <a class="btn-primary" href="https://calendly.com/daria-wiessner-seg9/30min" target="_blank" rel="noopener">Kennenlernen</a>
-      <p class="cta-alt">Oder schreib mir einfach:<br><a href="mailto:hallo@darimoves.de">hallo@darimoves.de</a></p>
     </div>
   </div>
 </section>
@@ -495,6 +527,39 @@
   </div>
 </section>
 
+<section class="cta-band" id="contact">
+  <div class="wrap">
+    <span class="eyebrow cta-eyebrow">Kontakt</span>
+    <div class="cta-panel">
+      <h2 class="display">Was auch immer dich gerade aufhält: Lass uns gemeinsam draufschauen.</h2>
+      <a class="btn-primary" href="https://calendly.com/daria-wiessner-seg9/30min" target="_blank" rel="noopener">Kennenlernen</a>
+      <p class="cta-alt">Oder schreib mir einfach:<br><a href="mailto:hallo@darimoves.de">hallo@darimoves.de</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="events" id="events">
+  <div class="wrap events-grid">
+    <div class="events-media">
+    <div class="slider" data-interval="4500">
+      <div class="slides">
+        <div class="slide"><img src="images/veranstaltung-1.jpg" alt="Workshop-Tag mit Teilnehmerinnen auf Yogamatten" loading="lazy"></div>
+        <div class="slide"><img src="images/veranstaltung-2.jpg" alt="Reflexionsfragen auf Post-its beim Ufer-Workshop" loading="lazy"></div>
+        <div class="slide"><img src="images/veranstaltung-3.jpg" alt="Schreibrunde bei Tee und Kerzenlicht" loading="lazy"></div>
+        <div class="slide"><img src="images/veranstaltung-4.jpg" alt="Dari im Gespräch mit einer Gruppe" loading="lazy"></div>
+        <div class="slide"><img src="images/veranstaltung-5.jpg" alt="Teilnehmende arbeiten an ihren Bildern beim Workshop im September" loading="lazy"></div>
+      </div>
+    </div>
+    </div>
+    <div class="events-copy">
+      <span class="eyebrow">Veranstaltungen</span>
+      <h2 class="display" style="font-size:30px; font-weight:500; margin-bottom:18px;">Gemeinsam auf dem Weg</h2>
+      <p>Neben dem 1:1-Coaching gestalte ich Workshops und Abende in kleinen Gruppen: mit Reflexion, Bewegung, Austausch und viel Raum für neue Perspektiven.</p>
+      <p>Hier siehst du ein paar Eindrücke aus vergangenen Veranstaltungen.</p>
+    </div>
+  </div>
+</section>
+
 <section class="signature">
   <div class="wrap signature-grid">
     <div class="signature-copy">
@@ -513,9 +578,11 @@
       <a class="btn-primary" href="https://calendly.com/daria-wiessner-seg9/30min" target="_blank" rel="noopener">15-Minuten Intro-Call buchen</a>
     </div>
     <div class="footer-links">
+      <a href="#feedback">Stimmen</a>
       <a href="#about">Über mich</a>
       <a href="#journey">Prozess</a>
       <a href="#support">Support</a>
+      <a href="#events">Veranstaltungen</a>
       <a href="#contact">Kontakt</a>
     </div>
     <div class="footer-bottom">
@@ -573,6 +640,35 @@
   }, { rootMargin: '-45% 0px -45% 0px', threshold: 0 });
 
   steps.forEach(function(step){ observer.observe(step); });
+})();
+</script>
+
+<script>
+(function(){
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Wandelndes Wort
+  var el = document.querySelector('.morph');
+  var words = ['mutigste','stärkste','lebendigste','verletzlichste','liebevollste','tiefgründigste','passionierteste','gelassenste','bedachteste'];
+  if(el && !reduce){
+    var i = 0;
+    setInterval(function(){
+      el.classList.add('out');
+      setTimeout(function(){ i=(i+1)%words.length; el.textContent=words[i]; el.classList.remove('out'); }, 450);
+    }, 2600);
+  }
+  // Slideshows
+  document.querySelectorAll('.slider').forEach(function(slider){
+    var track = slider.querySelector('.slides');
+    var n = track.children.length, cur = 0, timer;
+    var dots = document.createElement('div'); dots.className='slider-dots';
+    for(var k=0;k<n;k++){ (function(k){ var b=document.createElement('button'); b.type='button'; b.setAttribute('aria-label','Slide '+(k+1)); b.onclick=function(){go(k); start();}; dots.appendChild(b); })(k); }
+    slider.after(dots);
+    function go(k){ cur=k; track.style.transform='translateX(-'+(k*100)+'%)'; Array.prototype.forEach.call(dots.children,function(d,j){d.classList.toggle('active',j===k);}); }
+    function start(){ clearInterval(timer); if(!reduce && n>1) timer=setInterval(function(){go((cur+1)%n);}, +slider.dataset.interval||6000); }
+    slider.addEventListener('mouseenter',function(){clearInterval(timer);});
+    slider.addEventListener('mouseleave',start);
+    go(0); start();
+  });
 })();
 </script>
 
