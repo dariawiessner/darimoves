@@ -269,6 +269,10 @@
   /* ---------- CTA BAND ---------- */
   .cta-band{background:var(--paper-3); padding:88px 0;}
   .cta-eyebrow{display:block; text-align:center; margin-bottom:14px;}
+  .cta-grid{display:grid; grid-template-columns:minmax(0,340px) minmax(0,520px); gap:56px; align-items:center; justify-content:center;}
+  .cta-photo{aspect-ratio:4/5; border-radius:var(--radius); overflow:hidden;}
+  .cta-photo img{width:100%; height:100%; object-fit:cover; object-position:center 25%; display:block;}
+  @media (max-width:860px){ .cta-grid{grid-template-columns:1fr; gap:32px;} .cta-photo{max-width:320px; margin:0 auto; width:100%;} }
   .cta-panel{
     padding:0 24px; max-width:640px; margin:0 auto;
     display:flex; flex-direction:column; align-items:center; text-align:center; gap:20px;
@@ -326,6 +330,8 @@
     }
   }
   @media (max-width:600px){
+    .morph{display:block;}
+    .hero h1{font-size:clamp(32px,10vw,40px);}
     .floating-contact{padding:12px 18px; font-size:13px;}
     .calendly-wrap{padding:6px;}
     .cta-panel{padding:24px 24px;}
@@ -530,10 +536,13 @@
 <section class="cta-band" id="contact">
   <div class="wrap">
     <span class="eyebrow cta-eyebrow">Kontakt</span>
+    <div class="cta-grid">
+    <div class="cta-photo"><img src="images/dari-kontakt.jpg" alt="Dari lacht in die Kamera" loading="lazy"></div>
     <div class="cta-panel">
       <h2 class="display">Was auch immer dich gerade aufhält: Lass uns gemeinsam draufschauen.</h2>
       <a class="btn-primary" href="https://calendly.com/daria-wiessner-seg9/30min" target="_blank" rel="noopener">Kennenlernen</a>
       <p class="cta-alt">Oder schreib mir einfach:<br><a href="mailto:hallo@darimoves.de">hallo@darimoves.de</a></p>
+    </div>
     </div>
   </div>
 </section>
@@ -649,6 +658,17 @@
   // Wandelndes Wort
   var el = document.querySelector('.morph');
   var words = ['mutigste','stärkste','lebendigste','verletzlichste','liebevollste','tiefgründigste','passionierteste','gelassenste','bedachteste'];
+  var h1 = el && el.closest('h1');
+  function reserve(){
+    if(!h1) return;
+    var cur = el.textContent, max = 0;
+    h1.style.minHeight = '';
+    words.forEach(function(w){ el.textContent = w; max = Math.max(max, h1.offsetHeight); });
+    el.textContent = cur; h1.style.minHeight = max + 'px';
+  }
+  reserve();
+  window.addEventListener('resize', reserve);
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(reserve);
   if(el && !reduce){
     var i = 0;
     setInterval(function(){
