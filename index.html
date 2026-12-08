@@ -535,10 +535,10 @@
 
 <section class="cta-band" id="contact">
   <div class="wrap">
-    <span class="eyebrow cta-eyebrow">Kontakt</span>
     <div class="cta-grid">
     <div class="cta-photo"><img src="images/dari-kontakt.jpg" alt="Dari lacht in die Kamera" loading="lazy"></div>
     <div class="cta-panel">
+      <span class="eyebrow cta-eyebrow" style="margin-bottom:-6px;">Kontakt</span>
       <h2 class="display">Was auch immer dich gerade aufhält: Lass uns gemeinsam draufschauen.</h2>
       <a class="btn-primary" href="https://calendly.com/daria-wiessner-seg9/30min" target="_blank" rel="noopener">Kennenlernen</a>
       <p class="cta-alt">Oder schreib mir einfach:<br><a href="mailto:hallo@darimoves.de">hallo@darimoves.de</a></p>
@@ -686,6 +686,28 @@
     function go(k){ cur=k; track.style.transform='translateX(-'+(k*100)+'%)'; Array.prototype.forEach.call(dots.children,function(d,j){d.classList.toggle('active',j===k);}); }
     function start(){ clearInterval(timer); if(!reduce && n>1) timer=setInterval(function(){go((cur+1)%n);}, +slider.dataset.interval||6000); }
     slider.addEventListener('mouseenter',function(){clearInterval(timer);});
+    // Wischen mit Finger oder Maus, Klick = nächstes Bild
+    var x0 = null, moved = false;
+    slider.style.touchAction = 'pan-y';
+    slider.style.cursor = 'pointer';
+    slider.addEventListener('pointerdown', function(e){ x0 = e.clientX; moved = false; });
+    slider.addEventListener('pointerup', function(e){
+      if(x0 === null) return;
+      var dx = e.clientX - x0; x0 = null;
+      if(Math.abs(dx) > 40){ moved = true; go((cur + (dx < 0 ? 1 : -1) + n) % n); }
+      else { go((cur + 1) % n); }
+      start();
+    });
+    slider.addEventListener('pointercancel', function(){ x0 = null; });
+    slider.addEventListener('dragstart', function(e){ e.preventDefault(); });
+    // Zwei-Finger-Wischen auf dem Trackpad
+    var lock = false;
+    slider.addEventListener('wheel', function(e){
+      if(Math.abs(e.deltaX) < 25 || Math.abs(e.deltaX) < Math.abs(e.deltaY)) return;
+      e.preventDefault();
+      if(lock) return; lock = true; setTimeout(function(){ lock = false; }, 700);
+      go((cur + (e.deltaX > 0 ? 1 : -1) + n) % n); start();
+    }, {passive:false});
     slider.addEventListener('mouseleave',start);
     go(0); start();
   });
